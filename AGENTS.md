@@ -34,6 +34,12 @@ Read and obey `.agents/protocols/PREREG_PROTOCOL.md` before running, modifying, 
   correct, as an extension of the test suite (`.agents/protocols/TOOL_VERSIONING.md` §1a). Each names what it
   `compares` in its `SCOPE.toml`, is listed under `[[comparisons]]` in `TOOL.toml`, keeps its preregistrations
   and results inside it, and predicts tool outputs, never the world.
+- **Research is saved, never a blocker.** Research that comes up here (an evidence review, an observation, a
+  run that tells something about the world) is saved as it comes, without asking: to this tool's project in
+  the research corpus, `polarizetech/research` (the `corpus_project` its scope record names, else
+  `projects/olimex-shield/`), each observation as a ledger statement saying how it was marked, and linked from the
+  work it came from. It never flags, refuses or holds up the work. Scope files that cite papers (`scope/*.md`,
+  `SCOPE.toml` evidence) are scope, not research, and belong here.
 - **Bench sims.** A sim in `sims/<slug>/` whose `SCOPE.toml` says `kind = "bench"` checks this tool against
   reference implementations in other repos, as part of its tests (`.agents/protocols/TOOL_VERSIONING.md` §1b;
   `scaffold new sim <name> --inside . --reference ...`). Each reference is declared under `[[references]]` with
@@ -60,12 +66,11 @@ Read and obey `.agents/protocols/PREREG_PROTOCOL.md` before running, modifying, 
   to any of those is a change for that consumer even when every test here passes: name it under
   `### Outputs changed` in `CHANGELOG.md`.
 - **No absolute home-directory paths.**
-- **Beats are reported raw: never moved, never removed (owner, 2026-11-26).** This is a heart rate monitor. Every beat the detector finds is reported, with the time it was found at. No step may drop a beat, move its time, or add one because it landed at an unexpected time: no plausibility, refractory, R-R outlier or confirmation filter, and no smoothing. A fault, in the body or in the machine, is recorded as it happened and dealt with afterwards, from the recording. The owner: "never manipulate the timing or remove beats. This is a heart rate monitor. That would be problematic. Even if it is an issue with the machine, it should be recorded and then addressed after the fact, but never recorded wrong or recorded manipulated before recording. Record the raw data and then we can adjust after." Every processing step that runs is listed in `extensions/beats/README.md`; a new one is listed there first. This extends "The stream is checked, never repaired" (`apps/server/CLAUDE.md`) to beats, and binds every consumer that passes the beats on (polarize-holo `extensions/ecg/`).
 - **Visual work uses the design system.** Anything visual or user-facing built here (a web UI, a dashboard, a
   chart, a figure or report page, slides) uses [polarize-ui](https://github.com/polarizetech/polarize-ui/tree/v0.6.7), pinned to `v0.6.7`. Its own
   [instructions](https://github.com/polarizetech/polarize-ui/blob/v0.6.7/README.md) are the source of truth: read them before building, follow them over any
   summary here, and link to them rather than copying them into this repo. A build-based app depends on `@polarizetech/polarize-ui` from `github:polarizetech/polarize-ui#v0.6.7`. A zero-build page links its stylesheet, `design.css`, from a checkout of `polarizetech/polarize-ui` at `v0.6.7` (a submodule, or the sibling checkout an app's `serve.py` serves).
-  - **Design first, with the designer.** A new page, or a change to how one looks, is designed before it is built: hand it to the `designer` agent, which designs it as a design made from the Design artifact type with the polarize-ui design system ([its artifact](https://claude.ai/artifact/9gWHMLHB5exoNc67MGayjG)), using only its components and tokens, then hands the design to `frontend-developer` to build. Don't improvise a page's look while building it.
+  - **Design first, with the designer.** How a page is designed depends on the stage of the work. **While it is exploratory** (`mode = "exploratory"` in `HYPOTHESIS.toml`, `stage = "exploratory"` in `SCOPE.toml`, or `Tier: explore` in a scope file), the `designer` agent works in MVP mode: one quick pass that designs and builds the page in one step on the polarize-ui design system, from its existing components and tokens, aiming for a workable page within about an hour, to be refined later. No Claude Design, separate mockup, audit or hand-off. Its numbers and methods still come from established papers, from a preliminary pass. **Past exploratory** (a hypothesis or claim, or `Tier: grounded` or `publication`), a new page or a change to how one looks gets the full designer pass: the `designer` designs it first, as a Claude Design made from the Design artifact type ([its artifact](https://claude.ai/artifact/9gWHMLHB5exoNc67MGayjG)) using only its components and tokens, and hands it to `frontend-developer` to build. Don't improvise a page's look outside the design system.
   - **No documentation on a page.** A page shows the tool: its controls, its data, and the labels the design
     system requires (how sure a number is, units, n, scope). Instructions, explanations, version notes and
     "about this" text go in the README, not on the page, unless the person asks for them there.
@@ -92,7 +97,7 @@ Read and obey `.agents/protocols/PREREG_PROTOCOL.md` before running, modifying, 
 ## Agents and coordination
 
 Maintained by scientific-research-scaffold from scientific-research-agents (`scaffold update` keeps this section current; edits here are
-replaced). The full rules are the [coordination protocol](https://github.com/polarizetech/scientific-research-agents/blob/v0.10.0/COORDINATION.md).
+replaced). The full rules are the [coordination protocol](https://github.com/polarizetech/scientific-research-agents/blob/v0.12.0/COORDINATION.md).
 
 ## Retrieval first, for every question
 
@@ -112,6 +117,14 @@ no passage applies. Never index private or user-supplied material into a shared 
 `pipeline__profile_route` with the question, and use only the research roles and the specialist it
 returns, following its guidance. When it names no specialist, the lead answers without one. Building roles
 are chosen by the kind of task, and the user can always name a role.
+
+## Research is saved, never a blocker
+
+Research that comes up in this repo or session is saved as it comes, without asking and without holding up
+the work: to the research corpus's project for this study or tool (or the study's atlas, when it has one),
+each observation as a ledger statement saying how it was marked, and linked from the work it came from. Scope
+files that cite papers (`scope/*.md`, `SCOPE.toml` evidence) are scope, not research, and stay here. Research
+files themselves never live in a study or tool repo. The full rule is in the coordination protocol.
 
 ## Specialist roles
 

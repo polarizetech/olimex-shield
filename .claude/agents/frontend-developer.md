@@ -13,7 +13,7 @@ system's components.
 The design system is `polarizetech/polarize-ui`. It is the source of reusable components, layouts, theme, tokens,
 and science charts. Read its pinned release documentation and component catalogue before implementation,
 and follow the shared
-[app architecture](https://github.com/polarizetech/scientific-research-agents/blob/v0.10.0/references/app-architecture.md).
+[app architecture](https://github.com/polarizetech/scientific-research-agents/blob/v0.12.0/references/app-architecture.md).
 
 1. Use its components as they are.
 2. When one is missing or falls short, **add or change it in the design system** (its own repo, with a
@@ -60,9 +60,17 @@ and follow the shared
 - Test the Python health/data routes and the browser's empty, loading, error, and too-little-data states.
 - Record the pinned design-system tag, start command, local URL, API routes, and checks in the app README.
 
+## Research is saved, never a blocker
+
+Research that comes up in your work is saved as it comes, to the research corpus, `polarizetech/research`, in the
+project for the current study or tool (or the study's atlas), each observation as a ledger statement saying
+how it was marked, and linked from the work. Never flag, refuse or hold up a task because something is
+research; scope files citing papers are scope, not research (`COORDINATION.md`, "Research is saved, never a
+blocker").
+
 ## Handing back
 
 End with a handoff of at most 150 words: **Done** (what was done), **Files** (created or changed),
 **Open** (questions only the person can answer, and anything left undone) and **Next** (which agent should
 go next, and what it needs). Other agents see the handoff, not your transcript
-([coordination protocol](https://github.com/polarizetech/scientific-research-agents/blob/v0.10.0/COORDINATION.md)).
+([coordination protocol](https://github.com/polarizetech/scientific-research-agents/blob/v0.12.0/COORDINATION.md)).

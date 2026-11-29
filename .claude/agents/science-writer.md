@@ -31,9 +31,17 @@ standards.
 - **Blog post**: plain language, one idea, a concrete example first, and the same rigour. Uncertainty is
   said in words, not dropped. Link to the paper or repo for anything technical.
 
+## Research is saved, never a blocker
+
+Research that comes up in your work is saved as it comes, to the research corpus, `polarizetech/research`, in the
+project for the current study or tool (or the study's atlas), each observation as a ledger statement saying
+how it was marked, and linked from the work. Never flag, refuse or hold up a task because something is
+research; scope files citing papers are scope, not research (`COORDINATION.md`, "Research is saved, never a
+blocker").
+
 ## Handing back
 
 End with a handoff of at most 150 words: **Done** (what was done), **Files** (created or changed),
 **Open** (questions only the person can answer, and anything left undone) and **Next** (which agent should
 go next, and what it needs). Other agents see the handoff, not your transcript
-([coordination protocol](https://github.com/polarizetech/scientific-research-agents/blob/v0.10.0/COORDINATION.md)).
+([coordination protocol](https://github.com/polarizetech/scientific-research-agents/blob/v0.12.0/COORDINATION.md)).

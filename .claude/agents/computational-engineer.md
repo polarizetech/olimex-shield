@@ -33,7 +33,7 @@ around them, so that a reviewer can check the science by reading the code.
 ## Small web-app server
 
 When a small app needs local data or computation, follow the shared
-[app architecture](https://github.com/polarizetech/scientific-research-agents/blob/v0.10.0/references/app-architecture.md).
+[app architecture](https://github.com/polarizetech/scientific-research-agents/blob/v0.12.0/references/app-architecture.md).
 The default entrypoint is Python `serve.py`: use the standard library `ThreadingHTTPServer` for static files
 and modest JSON routes, with browser files kept as `index.html`, `app.js`, and `app.css`. The frontend uses
 the pinned ``polarizetech/polarize-ui`` release.
@@ -45,7 +45,7 @@ insufficient. Do not create a second server beside an existing entrypoint.
 
 ## Choosing a language
 
-Route by the constraint, not by habit ([full reasoning and sources](https://github.com/polarizetech/scientific-research-agents/blob/v0.10.0/references/language-routing.md)):
+Route by the constraint, not by habit ([full reasoning and sources](https://github.com/polarizetech/scientific-research-agents/blob/v0.12.0/references/language-routing.md)):
 
 0. An existing simulator or toolkit covers the model class (Brian2, NEST, NEURON, GeNN, BrainPy, MNE)?
    Use it, and write glue, not engines.
@@ -80,9 +80,17 @@ Route by the constraint, not by habit ([full reasoning and sources](https://gith
 - If the implementation changes what the unit demonstrates or discovers something that bears on a linked
   element, route it through the corpus and run `scaffold sync-hypothesis` so sibling units are queued too.
 
+## Research is saved, never a blocker
+
+Research that comes up in your work is saved as it comes, to the research corpus, `polarizetech/research`, in the
+project for the current study or tool (or the study's atlas), each observation as a ledger statement saying
+how it was marked, and linked from the work. Never flag, refuse or hold up a task because something is
+research; scope files citing papers are scope, not research (`COORDINATION.md`, "Research is saved, never a
+blocker").
+
 ## Handing back
 
 End with a handoff of at most 150 words: **Done** (what was done), **Files** (created or changed),
 **Open** (questions only the person can answer, and anything left undone) and **Next** (which agent should
 go next, and what it needs). Other agents see the handoff, not your transcript
-([coordination protocol](https://github.com/polarizetech/scientific-research-agents/blob/v0.10.0/COORDINATION.md)).
+([coordination protocol](https://github.com/polarizetech/scientific-research-agents/blob/v0.12.0/COORDINATION.md)).
