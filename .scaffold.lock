@@ -1,15 +1,15 @@
 {
-  "scaffold": "v0.12.0",
+  "scaffold": "v0.15.0",
   "adopted": true,
   "files": {
     ".claude/disciplines.md": "a8739ba86cb08dff9984ddf4fbe66cf1a17c78839ea0236e6fc598f3175bf034",
-    ".claude/agents/scout.md": "441f4a425368d9ce5f5967e3130ccca6d9813308b7e9a3ec26e5f97293482dd8",
-    ".claude/agents/computational-engineer.md": "21e54c180974b8bb1706185283c06f7b06b4d1864a44bd3d886de7e597baa092",
-    ".claude/agents/mathematician.md": "d00b61558b0ecb8b83922bd365dcc0925f05ba984c86637c1a4cba0d4df746ce",
-    ".claude/agents/designer.md": "c2df8947a3e31c58e68a4871702c6b95bb1c30f6904b81ba47703edb0e77d42c",
-    ".claude/agents/frontend-developer.md": "b352a683f717a21f0cfde91d717e4a29ded976a6d9c6868447036f4fa6348571",
-    ".claude/agents/researcher.md": "bf978bbc295807220d8c38f9b8e2573850618f0321ef8fe36bb197e3bde0514d",
-    ".claude/agents/analyst.md": "d52fd5c00069d9f60e1c7b4ddc4314304b22fda2300324d4c8238c0d84187ff7",
-    ".claude/agents/science-writer.md": "cab3cf4e9a47a3fa64feda761575e36f8f6b1cc08118c32d8fed41b21527bd1a"
+    ".claude/agents/scout.md": "4df79eefe8f58dd50d19376838df9dbfb7beb91779ae06b1fdf30f06ad341c36",
+    ".claude/agents/computational-engineer.md": "3ede7a7f9f8c03b3fadbfb91ddf8f3143d4358357a65d962f18ad549a17a92c3",
+    ".claude/agents/mathematician.md": "42a8366acfb63b43df0457f061de08a409ff296a5fa7451529f1bbe6bc5f700c",
+    ".claude/agents/designer.md": "666ac7223e50f7fa1ea48c799d0fc808178856f99bff658620c87a505e5e20a0",
+    ".claude/agents/frontend-developer.md": "c83e8471921bef5fa8fb62857b84580ac06dabd938a871f11f24882da1e5ff1d",
+    ".claude/agents/researcher.md": "11bb9bf152e64d2a7f052ed4d62ec15941710f5d0e81de74eb517d9696e44fae",
+    ".claude/agents/analyst.md": "c0661d4dae8b0bd65a3684580cf00038774f42d6b5704074d737b68758d179b9",
+    ".claude/agents/science-writer.md": "0590f8ae2d1085a719d19f52175159256e75ec9c74f10bbc1d0cdf6ebd690287"
   }
 }
