@@ -17,33 +17,5 @@ prefix = "olimex-shield-ext-"       # every extension's distribution name starts
 catalog = "extensions/catalog.json"
 # The kit is apps/server/extensions.py. Rules: docs/EXTENSIONS.md.
 
-# One entry per repo that depends on this tool, with what it relies on. A change to anything in
-# `uses` breaks a consumer this repo cannot test: say so under `### Outputs changed` in
-# CHANGELOG.md, and pin a `vX.Y.Z` tag there, never a branch.
-
-[[consumers]]
-name = "olimex-shield-bridge"
-repo = "polarizetech/audio-projects"
-path = "projects/olimex-shield-bridge"
-uses = [
-  "apps/server/rig.py UV_PER_COUNT",
-  "OLIMEX_UV_PER_COUNT",
-  "OLIMEX_RIG_PROFILE",
-  "POST /noise-budget",
-  "POST /detection-curve",
-  "GET /rig/profile",
-  "GET /status rateMeasured",
-  "black-box CSV format sample_index,value,t_us",
-  "session.json software_version, uv_per_count, uv_per_count_basis",
-  "BIDS export (apps/server/bids.py)",
-]
-
-[[consumers]]
-name = "audio-projects tools/ symlinks"
-repo = "polarizetech/audio-projects"
-path = "tools/olimex-shield"        # this repo, mounted as a submodule
-uses = [
-  "apps/server (symlinked as tools/eeg-bridge)",
-  "apps/web/signal-panel (symlinked as tools/signal-panel)",
-  "apps/web/placement (symlinked as tools/electrode-placement)",
-]
+# A public tool keeps no list of who uses it and nothing personal (no [[consumers]], no names, private
+# repos or paths). Users pin a vX.Y.Z tag, never a branch, and read `### Outputs changed` in CHANGELOG.md.

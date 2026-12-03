@@ -43,7 +43,7 @@ experimental one are not outputs until a feature is promoted to core.
 ## A release that changes an output says so
 
 Its `CHANGELOG.md` entry has an `### Outputs changed` section: each changed function, route,
-field or constant, the old and new behaviour, and which consumers must re-run (or "none"). A
+field or constant, the old and new behaviour, and what a user must re-run (or "none"). A
 release that changes no output leaves the section out. Firmware changes are listed under
 **Board**, so a recording can be matched to the sketch that made it.
 
@@ -53,9 +53,8 @@ exports carry it in `SoftwareVersions`, so a recording can be matched to its tag
 ## Consumers pin a tag
 
 A repo that depends on this tool pins a tag (`@v0.3.0`, or a submodule at the tag), never a
-branch, and its results cite that tag. The known consumers, and exactly what each relies on, are
-listed under `[[consumers]]` in [`TOOL.toml`](../TOOL.toml). A change to anything listed there is a
-change for that consumer even when every test here passes, and the release names it.
+branch, and its results cite that tag. This tool is public and keeps no list of who uses it, and
+nothing personal about them: read `### Outputs changed` in `CHANGELOG.md` before moving to a new tag.
 
 ## Experiments about a rig live in your research repo
 
@@ -77,10 +76,9 @@ changes a number your experiment depends on, its `### Outputs changed` section s
 ## Releasing
 
 1. `CHANGELOG.md`: move `[Unreleased]` under `## [X.Y.Z] — YYYY-MM-DD`, with `### Outputs changed`
-   if any output changed, naming the consumers to re-run.
+   if any output changed, saying what a user must re-run.
 2. Bump `pyproject.toml`, `CITATION.cff` (`version`, `date-released`) and `TOOL.toml` in the same
    commit. A minor bump refuses every extension until its gate is re-run and its range widened.
 3. `python3 scripts/check.py` (it includes the contract tests), and
    `python3 .agents/tools/release-check` once the kit's `tool-versioning` module is installed.
 4. `git tag -a vX.Y.Z -m "YYYY-MM-DD <summary>"`, then push the commit and the tag.
-5. Tell the consumers listed under `### Outputs changed`.

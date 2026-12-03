@@ -44,15 +44,16 @@ Recorded so nobody puts it back.
 
 | What | Moved to | When | Why |
 |---|---|---|---|
-| Measurements of one board, validation write-ups, the experiment registry (`EXPERIMENTS.md`, `RIG.md`, `validation/`) | the maintainer's research repo (the `olimex-shield-bridge` consumer in `TOOL.toml`); the blog post publishes results | 2026-09-27 | findings belong to the research that made them |
+| Measurements of one board, validation write-ups, the experiment registry (`EXPERIMENTS.md`, `RIG.md`, `validation/`) | the maintainer's research repo; the blog post publishes results | 2026-09-27 | findings belong to the research that made them |
 | General-purpose analysis: the auditory atlas, lock-in extraction, noise budgets, injection curves, the rate/carrier firewall, `bioacq`, uploads | optional companion tools found via `$OLIMEX_TOOLS`; without them those features switch off | 2026-09-16 | not specific to this board |
 | The experimental routes (`apps/server/experimental.py`) | the extension `extensions/experimental/` (`olimex-shield-ext-experimental`) | 2026-09-27 | core never depends on experimental code |
 
 ## Consumers
 
-Listed in `TOOL.toml` under `[[consumers]]`, each with `uses`: the routes, constants, files and
-formats it relies on. A change to one of those is a change for that consumer even when every test
-here passes: name it under `### Outputs changed` in `CHANGELOG.md`. Consumers pin a `vX.Y.Z` tag.
+This tool is public: it keeps no list of who uses it and nothing personal (no `[[consumers]]`, no
+names, private repos or paths). Users pin a `vX.Y.Z` tag and read `### Outputs changed` in
+`CHANGELOG.md`. Treat every route, constant, file and format the tool exposes as something a user may
+rely on: a change to one is named there.
 
 ## Extensions and experimental features
 
@@ -79,7 +80,7 @@ until then `docs/versioning.md` states it):
 
 - **One version**: `version` in `pyproject.toml`, mirrored in `CITATION.cff` and `TOOL.toml`, with
   a `## [X.Y.Z] — date` heading in `CHANGELOG.md`. The contract tests fail otherwise.
-- **Any change to an output bumps MINOR** and gets `### Outputs changed`, naming the consumers to
+- **Any change to an output bumps MINOR** and gets `### Outputs changed`, saying what a user must
   re-run. A release with no output change leaves the section out. PATCH never changes an output.
 - **Tags are `vX.Y.Z`** (annotated, dated, never moved). Releases up to 0.2.0 were `model-v*`.
 - A minor bump refuses every extension until its gate is re-run and its range widened (with

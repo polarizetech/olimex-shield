@@ -62,9 +62,10 @@ Read and obey `.agents/protocols/PREREG_PROTOCOL.md` before running, modifying, 
   tagging.
 - **One version.** `version` in `TOOL.toml`, `pyproject.toml` and `CITATION.cff`, and a `CHANGELOG.md`
   heading, all agree; `scaffold check` fails when they drift. Releases are tagged `vX.Y.Z`.
-- **Consumers.** Each repo that depends on this tool is listed in `TOOL.toml` with what it `uses`. A change
-  to any of those is a change for that consumer even when every test here passes: name it under
-  `### Outputs changed` in `CHANGELOG.md`.
+- **No consumers tracked.** This tool is public: it keeps no list of who uses it and nothing personal (no
+  `[[consumers]]`, no names, private repos or paths). Users pin a `vX.Y.Z` tag, never a branch, and read
+  `### Outputs changed` in `CHANGELOG.md`. A person who tracks which public tools their own repos pin keeps that
+  list in their own private overlay, not here.
 - **No absolute home-directory paths.**
 - **Visual work uses the design system.** Anything visual or user-facing built here (a web UI, a dashboard, a
   chart, a figure or report page, slides) uses [polarize-ui](https://github.com/polarizetech/polarize-ui/tree/v0.6.7), pinned to `v0.6.7`. Its own

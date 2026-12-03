@@ -6,12 +6,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 under **Board** so a recording can be matched to the firmware it was made with.
 
 A release that changes an output (a recorded or exported number or field, a default constant, a
-file layout a consumer parses) has an `### Outputs changed` section naming what changed and which
-consumers in `TOOL.toml` must re-run; a release that changes none leaves the section out.
+file layout a consumer parses) has an `### Outputs changed` section naming what changed and what a
+user must re-run; a release that changes none leaves the section out.
 Releases from 0.3.0 on are tagged `vX.Y.Z`; earlier ones were tagged `model-vX.Y.Z`
 (`model-v0.2.0`). Extensions keep their own changelogs (`extensions/<name>/CHANGELOG.md`).
 
 ## [Unreleased]
+
+### Changed
+- `TOOL.toml` no longer lists consumers. This tool is public and doesn't track who uses it or anything
+  personal (scaffold v0.18.0, kit `TOOL_VERSIONING.md` §4); users pin a `vX.Y.Z` tag. No output changed.
 
 ## [0.3.0] — 2026-11-08
 
