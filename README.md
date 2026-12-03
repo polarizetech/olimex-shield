@@ -68,9 +68,8 @@ synthetic everywhere it goes, including recordings and exports.
   served by an extension
 - [Extensions](docs/EXTENSIONS.md): how to build on this tool
 - [Bridge internals](apps/server/README.md)
-- [Every document](docs/INDEX.md). Which repos depend on this tool, and on what, is listed under
-  `[[consumers]]` in [`TOOL.toml`](TOOL.toml); what changed between releases is in
-  [`CHANGELOG.md`](CHANGELOG.md).
+- [Every document](docs/INDEX.md). This tool is public and doesn't track who uses it: pin a `vX.Y.Z`
+  tag, and read `### Outputs changed` in [`CHANGELOG.md`](CHANGELOG.md) before moving to a new one.
 
 ## Safety
 
